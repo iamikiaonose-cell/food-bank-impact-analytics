@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Bank Impact & Distribution | Ezekiel Oga</title>
+<link rel="stylesheet" href="style.css">
+<script src="impact-data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Project navigation"><a href="#impact">Reported impact</a><a href="#planner">Distribution planner</a><a href="#recommendations">Recommendations</a></nav></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Ezekiel Oga · Portfolio project 4</p>
+    <h1>Food Bank Impact<br>&amp; Distribution</h1>
+    <p>Explore figures published by Lagos Food Bank Initiative and test how resource limits affect a simulated food distribution.</p>
+    <p class="note">Independent portfolio project based on Lagos Food Bank Initiative’s public reports. The planner uses fictional sites and inputs.</p>
+  </section>
+  <section id="impact">
+    <div class="heading"><h2>Reported annual impact</h2>
+      <label>Reporting year <select id="year"><option>2024</option><option>2025</option></select></label>
+    </div>
+    <p id="impact-status" role="status"></p>
+    <div id="cards" class="cards"></div>
+    <table>
+      <caption>Annual report figures side by side</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+      <tbody id="comparison"></tbody>
+    </table>
+    <p class="note">The reports use the same labels and units for these figures. Counting methods may differ. The <a href="https://lagosfoodbank.org/lagos-food-bank-publishes-fiscal-year-25-annual-report-and-financial-statement/">2025 announcement</a> describes an increase in meals served, while the impact summaries show a lower published total. Confirm the scope and counting rules before interpreting the difference.</p>
+    <a href="impact.csv" download>Download sourced data (CSV)</a>
+  </section>
+  <section id="planner">
+    <p class="eyebrow">Synthetic scenario</p>
+    <h2>Plan a food distribution</h2>
+    <p>Each household needs one food pack. The simulation assumes each volunteer can serve up to 20 households per event. Volunteers and food packs are pooled across three fictional sites.</p>
+    <div class="controls">
+      <label>Food packs available <input id="packs" type="number" min="0" max="10000" step="1" value="180"></label>
+      <label>Volunteers available <input id="volunteers" type="number" min="0" max="500" step="1" value="8"></label>
+    </div>
+    <p id="summary" class="result" role="status"></p>
+    <table><caption>Simulated allocation by site</caption>
+      <thead><tr><th scope="col">Site</th><th scope="col">Demand</th><th scope="col">Served</th><th scope="col">Shortfall</th></tr></thead>
+      <tbody id="sites"></tbody>
+    </table>
+    <p class="note">Packs are allocated in proportion to estimated demand, with leftover packs assigned by largest fractional remainder. This example does not assess travel, storage, or eligibility.</p>
+  </section>
+  <section id="recommendations">
+    <h2>Recommendations</h2>
+    <div class="cards actions">
+      <article><h3>Reconcile the annual figures</h3><p>Document which programs and reporting periods each metric covers, how beneficiaries are counted, and whether the new volunteer-hour system changed what was captured.</p></article>
+      <article><h3>Pilot the planner at one event</h3><p>Use confirmed stock, scheduled staff, and site demand. Compare planned and actual households served, unused packs, and volunteer hours to test the staffing assumption.</p></article>
+      <article><h3>Review allocations before use</h3><p>Have the program team review access barriers and priority needs, document any overrides, and assign an owner to keep published figures and source links current.</p></article>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Ezekiel Oga · Data Analytics Portfolio</footer>
+</body>
+</html>
